@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Un Jardín para Jaishell ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --rosa-fuerte: #ad1457;
+            --rosa-claro: #fce4ec;
+            --verde-tallo: #2e7d32;
+            --petalo: #e91e63;
+        }
+
+        body {
+            margin: 0; padding: 0; overflow: hidden; height: 100vh;
+            background: linear-gradient(135deg, #fce4ec 0%, #f8bbd0 100%);
+            font-family: 'Montserrat', sans-serif;
+            transition: background 2s ease;
+        }
+
+        /* Pantalla de Inicio */
+        #inicio {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--rosa-claro); z-index: 1000;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            cursor: pointer; transition: opacity 0.6s;
+        }
+
+        .corazon-click { font-size: 80px; animation: latido 1.2s infinite; cursor: pointer; }
+        @keyframes latido { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+
+        /* Contenido Principal */
+        #main-content { 
+            opacity: 0; width: 100%; height: 100%; 
+            display: none; position: relative; 
+        }
+
+        h1 {
+            position: absolute; top: 15px; width: 100%; text-align: center;
+            font-family: 'Dancing Script', cursive; font-size: 2.5rem;
+            color: var(--rosa-fuerte); z-index: 100; text-shadow: 2px 2px 4px rgba(255,255,255,0.5);
+            transition: all 1s ease;
+        }
+
+        /* Área del Jardín */
+        #jardin {
+            position: absolute; width: 100%; height: 100%;
+            display: flex; align-items: flex-end; justify-content: space-around;
+            padding-bottom: 50px; box-sizing: border-box;
+            transition: all 1.2s ease-in-out;
+        }
+
+        .rosa-container { width: 150px; height: 300px; position: relative; }
+
+        /* Estilos de la Rosa SVG */
+        .rosa-svg { width: 100%; height: 100%; filter: drop-shadow(0 5px 10px rgba(0,0,0,0.1)); }
+        .tallo { fill: none; stroke: var(--verde-tallo); stroke-width: 3; stroke-dasharray: 1000; stroke-dashoffset: 1000; }
+        .hoja { fill: var(--verde-tallo); opacity: 0; transition: opacity 1s ease; }
+        .petalo-rosa { fill: var(--petalo); stroke: #ad1457; stroke-width: 1; opacity: 0; transition: opacity 1s ease; }
+        
+        .animar-tallo { animation: crecer 2s ease forwards; }
+        @keyframes crecer { to { stroke-dashoffset: 0; } }
+        .florecer { opacity: 1 !important; }
+
+        /* Carta de Mensaje */
+        #message-card {
+            position: absolute; right: -400px; top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.96);
+            padding: 30px; border-radius: 25px;
+            box-shadow: 0 15px 40px rgba(173, 20, 87, 0.15);
+            width: 300px; border: 2px solid #f8bbd0;
+            transition: all 1s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 150; text-align: center;
+        }
+
+        .show-message #jardin { transform: translateX(-15%); opacity: 0.6; }
+        .show-message #message-card { right: 5%; }
+
+        #message-card h2 { font-family: 'Dancing Script', cursive; color: #880e4f; font-size: 2rem; }
+        #message-card p { font-size: 0.95rem; line-height: 1.6; font-style: italic; color: #4e342e; }
+
+        /* Botón Sorpresa */
+        .btn-sorpresa {
+            background-color: var(--petalo);
+            color: white; border: none; padding: 12px 20px;
+            border-radius: 25px; font-weight: 600; cursor: pointer;
+            margin-top: 15px; display: none;
+            box-shadow: 0 4px 15px rgba(233, 30, 99, 0.3);
+            transition: all 0.3s;
+        }
+        .btn-sorpresa:hover { background-color: #c2185b; transform: scale(1.1); }
+
+        /* Elementos flotantes */
+        .floating {
+            position: absolute; pointer-events: none; top: -50px;
+            animation: fall linear forwards;
+            z-index: 200;
+        }
+
+        .petal {
+            background: #ffcdd2;
+            border-radius: 150% 0 150% 0;
+        }
+
+        @keyframes fall { 
+            0% { transform: translateY(0vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+        }
+
+        @media (max-width: 768px) {
+            .rosa-container:nth-child(n+4) { display: none; }
+            #message-card { width: 80%; right: -100%; top: 60%; transform: translate(50%, -50%); }
+            .show-message #message-card { right: 50%; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="inicio" onclick="comenzar()">
+        <div class="corazon-click">❤️</div>
+        <p style="color: #ad1457; font-weight: bold; margin-top: 20px;">PARA MI JAISHELL</p>
+    </div>
+
+    <div id="main-content">
+        <h1 id="titulo-principal">Un jardín para la más hermosa</h1>
+
+        <audio id="miMusica" loop>
+            <source src="Canelita.mp3" type="audio/mpeg">
+        </audio>
+
+        <div id="jardin"></div>
+
+        <div id="message-card">
+            <h2>Mi Niña Jaishell</h2>
+            <p id="typed-text"></p>
+            <p style="color: #e91e63; font-weight: bold; margin-top: 10px;">¡Te amo! ❤️</p>
+            <button id="btn-sorpresa" class="btn-sorpresa" onclick="otraSorpresa()">¿Quieres algo que no te esperas 😜?</button>
+        </div>
+    </div>
+
+    <script>
+        const jardin = document.getElementById('jardin');
+        const audio = document.getElementById('miMusica');
+
+        const rosaSVG = `
+            <svg class="rosa-svg" viewBox="0 0 200 400">
+                <path class="tallo" d="M100,380 Q100,250 100,150" />
+                <path class="hoja h1" d="M100,300 Q130,280 140,310 Q120,330 100,300" />
+                <path class="hoja h2" d="M100,250 Q70,230 60,260 Q80,280 100,250" />
+                <path class="petalo-rosa p1" d="M100,150 Q130,130 130,100 Q100,70 70,100 Q70,130 100,150" />
+                <path class="petalo-rosa p2" d="M100,150 Q140,140 150,110 Q130,80 100,90 Q70,80 50,110 Q60,140 100,150" />
+                <path class="petalo-rosa p3" d="M100,130 Q115,120 115,105 Q100,95 85,105 Q85,120 100,130" />
+            </svg>
+        `;
+
+        function crearRosas() {
+            for (let i = 0; i < 5; i++) {
+                const div = document.createElement('div');
+                div.className = 'rosa-container';
+                const scale = 0.7 + Math.random() * 0.5;
+                div.style.transform = `scale(${scale})`;
+                div.innerHTML = rosaSVG;
+                jardin.appendChild(div);
+            }
+        }
+
+        function comenzar() {
+            document.getElementById('inicio').style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById('inicio').style.display = 'none';
+                document.getElementById('main-content').style.display = 'block';
+                setTimeout(() => document.getElementById('main-content').style.opacity = '1', 50);
+                audio.play();
+                crearRosas();
+
+                const tallos = document.querySelectorAll('.tallo');
+                tallos.forEach((t, i) => {
+                    setTimeout(() => {
+                        t.classList.add('animar-tallo');
+                        const contenedor = t.closest('.rosa-container');
+                        setTimeout(() => {
+                            contenedor.querySelectorAll('.hoja, .petalo-rosa').forEach(el => el.classList.add('florecer'));
+                        }, 1000);
+                    }, i * 600);
+                });
+
+                setTimeout(mostrarCarta, 5000);
+            }, 600);
+        }
+
+        function mostrarCarta() {
+            document.body.classList.add('show-message');
+            const texto = "Jaishell, quería regalarte algo bonito aunque ya seas tu la bonita aqui, Quisera decirte lo mucho que te amo pero ya no se como decirtelo. Gracias por estar conmigo. ¡Te quiero muchísimo mejor dicho te amo muchisimo amor! 💘";
+            let i = 0;
+            function typeWriter() {
+                if (i < texto.length) {
+                    document.getElementById("typed-text").innerHTML += texto.charAt(i);
+                    i++;
+                    setTimeout(typeWriter, 40);
+                } else {
+                    document.getElementById('btn-sorpresa').style.display = 'inline-block';
+                }
+            }
+            setTimeout(typeWriter, 1000);
+        }
+
+        function otraSorpresa() {
+            document.body.style.background = "linear-gradient(135deg, #f48fb1 0%, #ad1457 100%)";
+            const titulo = document.getElementById('titulo-principal');
+            titulo.innerText = "¡TE AMO INFINITAMENTE!";
+            titulo.style.color = "white";
+
+            // Lanzar mezcla de corazones y pétalos extra
+            for(let i=0; i<100; i++) {
+                setTimeout(() => {
+                    if(Math.random() > 0.5) lanzarCorazon();
+                    else lanzarPetalo();
+                }, i * 50);
+            }
+            
+            document.getElementById('btn-sorpresa').style.display = 'none';
+        }
+
+        function lanzarCorazon() {
+            const heart = document.createElement('div');
+            heart.className = 'floating';
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = (Math.random() * 30 + 15) + 'px';
+            heart.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 5000);
+        }
+
+        function lanzarPetalo() {
+            const petal = document.createElement('div');
+            petal.className = 'floating petal';
+            const size = Math.random() * 15 + 10 + 'px';
+            petal.style.width = size;
+            petal.style.height = size;
+            // Tonos de pétalos variados
+            const colors = ['#ffcdd2', '#f8bbd0', '#f48fb1', '#e91e63'];
+            petal.style.background = colors[Math.floor(Math.random() * colors.length)];
+            petal.style.left = Math.random() * 100 + 'vw';
+            petal.style.animationDuration = (Math.random() * 4 + 3) + 's';
+            document.body.appendChild(petal);
+            setTimeout(() => petal.remove(), 7000);
+        }
+
+        // Lluvia constante base (más frecuente ahora)
+        setInterval(() => {
+            if(document.hidden) return;
+            lanzarPetalo();
+        }, 300); // Antes era 600ms, ahora caen el doble de pétalos
+    </script>
+</body>
+</html>
